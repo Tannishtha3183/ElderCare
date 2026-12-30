@@ -1,0 +1,40 @@
+# Local PostgreSQL staging stack for validating ElderCare production schema
+# Usage: docker compose -f docker-compose.postgres.yml up -d
+# IMPORTANT: Change POSTGRES_PASSWORD and SESSION_SECRET before any shared deployment.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: eldercare
+      POSTGRES_USER: eldercare_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_LOCAL_ONLY}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - eldercare_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eldercare_app -d eldercare"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  eldercare-app:
+    build:
+      context: .
+      args:
+        DEPLOY_TARGET: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://eldercare_app:${POSTGRES_PASSWORD:-CHANGE_ME_LOCAL_ONLY}@postgres:5432/eldercare?schema=public
+      SESSION_SECRET: ${SESSION_SECRET:?Set a strong 48+ char SESSION_SECRET}
+      ENABLE_DEMO_AUTH: "false"
+      FORCE_SECURE_COOKIES: "false" # Set "true" behind HTTPS reverse proxy
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  eldercare_pgdata:

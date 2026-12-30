@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  /* ElderCare Official Minimal Indian Heritage Palette */
+  --color-ec-bg: #F7F1E6;             /* Sandalwood — 75% main background */
+  --color-ec-surface: #FCF9F2;        /* Warm Ivory card/surface */
+  --color-ec-surface-pure: #FFFDFA;   /* Crisp warm paper highlight */
+  --color-ec-sand: #D8C2A0;           /* Sand — secondary surfaces & accents */
+  --color-ec-sand-soft: #EFE6D5;      /* Lighter sand tint */
+  --color-ec-border: #E2D3BC;         /* Subtle sand hairline border */
+  --color-ec-border-strong: #C9B18D;  /* Stronger sand border for inputs */
+  --color-ec-tulsi: #778568;          /* Tulsi — navigation & positive */
+  --color-ec-tulsi-dark: #4E5B42;     /* Accessible dark Tulsi text (5.8:1+) */
+  --color-ec-tulsi-soft: #E9EDE3;     /* Soft Tulsi tint */
+  --color-ec-terracotta: #A85E43;     /* Terracotta — restrained highlight/CTA */
+  --color-ec-terracotta-hover: #8F4E37;
+  --color-ec-terracotta-soft: #F3E2D9;
+  --color-ec-teak: #654735;           /* Teak — headings & key details */
+  --color-ec-ink: #3B281E;            /* Deep Teak body text (>10:1 on Sandalwood) */
+  --color-ec-muted: #665041;          /* Accessible muted Teak (~6.1:1 on Sandalwood) */
+  --color-ec-amber: #9E6E24;          /* Warm earthy amber (accessible) */
+  --color-ec-amber-soft: #F6ECDA;
+
+  /* Backward-compatible semantic aliases so existing utility classes inherit the new palette seamlessly */
+  --color-ec-forest: #654735;
+  --color-ec-forest-hover: #4F3628;
+  --color-ec-forest-soft: #EFE6D5;
+  --color-ec-sage: #778568;
+  --color-ec-sage-soft: #E9EDE3;
+  --color-ec-teal: #778568;
+  --color-ec-teal-soft: #E9EDE3;
+  --color-ec-coral: #A85E43;
+  --color-ec-coral-soft: #F3E2D9;
+
+  --font-sans: var(--font-nunito-sans), "Nunito Sans", "Nirmala UI", "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-lora), "Lora", "Nirmala UI", "Noto Serif", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F1E6;
+    color: #3B281E;
+    font-size: 16px;
+  }
+
+  /* User-configurable accessible text size preferences */
+  html[data-text-size="large"] {
+    font-size: 17.5px;
+  }
+  html[data-text-size="xlarge"] {
+    font-size: 19px;
+  }
+
+  body {
+    background-color: #F7F1E6;
+    color: #3B281E;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(216, 194, 160, 0.16), transparent 36%),
+      radial-gradient(circle at 88% 85%, rgba(119, 133, 104, 0.08), transparent 42%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #A85E43;
+    outline-offset: 2px;
+  }
+}
+
+/* Gentle handmade paper editorial frame helper */
+.editorial-paper {
+  background-color: #FCF9F2;
+  background-image: radial-gradient(rgba(101, 71, 53, 0.025) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
+}
+
+/* Soft botanical arch frame for hero & doorway illustrations */
+.heritage-arch {
+  border-radius: 9999px 9999px 1.25rem 1.25rem;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EFE6D5;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9B18D;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A8906E;
+}
+
+/* Gentle, dignified micro-entrance animation (honors reduced motion) */
+@keyframes gentleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gentle-in {
+  animation: gentleFadeUp 0.55s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gentle-in {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print-friendly report styling */
+@media print {
+  aside,
+  header[data-app-topbar="true"],
+  .no-print {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+  }
+}

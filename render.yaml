@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: eldercare
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: eldercare-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ENABLE_DEMO_AUTH
+        value: "false"
+      - key: FORCE_SECURE_COOKIES
+        value: "true"
+      - key: AUTO_PUSH_SCHEMA
+        value: "true"
+
+databases:
+  - name: eldercare-db
+    databaseName: eldercare
+    user: eldercare_app
+    plan: free

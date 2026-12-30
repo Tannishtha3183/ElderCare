@@ -1,0 +1,291 @@
+// ElderCare Production Schema (PostgreSQL)
+// Swap provider and add SSL/encryption-at-rest at infrastructure layer before production deployment.
+// Recommended: enable PostgreSQL Row-Level Security (RLS) and KMS-managed column encryption for notes/contact fields.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String                @id @default(cuid())
+  email          String                @unique
+  passwordHash   String
+  name           String
+  role           String
+  title          String?
+  phone          String?
+  avatarInitials String
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  residentProfile Resident?            @relation("ResidentUser")
+  assignments     CaregiverAssignment[]
+}
+
+model Resident {
+  id                     String                @id @default(cuid())
+  householdId            String                @default("household-default")
+  code                   String                @unique
+  userId                 String?               @unique
+  user                   User?                 @relation("ResidentUser", fields: [userId], references: [id], onDelete: SetNull)
+  name                   String
+  age                    Int
+  pronouns               String                @default("they/them")
+  timezone               String                @default("UTC")
+  residenceType          String                @default("Independent apartment")
+  notes                  String                @default("")
+  baselinePreferenceJson String                @default("{}")
+  activeScenario         String                @default("normal_routine")
+  activeContextJson      String                @default("[]")
+  monitoringStatus       String                @default("active")
+  dataRetentionDays      Int                   @default(90)
+  simulationSeed         Int                   @default(202601)
+  lastSimulatedAt        DateTime?
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
+
+  thresholdConfig  ResidentThresholdConfig?
+  invitations      Invitation[]
+  assignments      CaregiverAssignment[]
+  consents         ConsentSetting[]
+  devices          Device[]
+  events           SensorEvent[]
+  alerts           Alert[]
+  reports          ReportRecord[]
+  deletionRequests DeletionRequest[]
+
+  @@index([householdId])
+}
+
+model ResidentThresholdConfig {
+  id                      String   @id @default(cuid())
+  residentId              String   @unique
+  resident                Resident @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  robustZThreshold        Float    @default(2.5)
+  iqrMultiplier           Float    @default(1.5)
+  delayedWakeMinutes      Int      @default(60)
+  repeatedBurstWindowMin  Int      @default(90)
+  repeatedBurstMinCount   Int      @default(4)
+  lotarWindowDays         Int      @default(15)
+  minCorroborationSources Int      @default(2)
+  aggregationIntervalMin  Int      @default(5)
+  showClinicalDisclaimer  Boolean  @default(true)
+  updatedByUserId         String?
+  updatedAt               DateTime @updatedAt
+}
+
+model Invitation {
+  id               String    @id @default(cuid())
+  tokenHash        String    @unique
+  residentId       String
+  resident         Resident  @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  invitedByUserId  String
+  email            String
+  name             String
+  relationship     String
+  accessRole       String
+  status           String    @default("pending")
+  expiresAt        DateTime
+  acceptedAt       DateTime?
+  acceptedByUserId String?
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([residentId, status])
+  @@index([email])
+}
+
+model CaregiverAssignment {
+  id                       String   @id @default(cuid())
+  userId                   String
+  residentId               String
+  user                     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resident                 Resident @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  relationship             String
+  accessRole               String
+  canAcknowledgeAlerts     Boolean  @default(true)
+  canEditSchedule          Boolean  @default(false)
+  receivePositiveCheckIns  Boolean  @default(true)
+  receiveRoutineDeviations Boolean  @default(true)
+  receiveLongTermTrends    Boolean  @default(true)
+  receiveCriticalEvents    Boolean  @default(true)
+  quietHoursStart          String   @default("22:00")
+  quietHoursEnd            String   @default("07:00")
+  notificationChannelsJson String   @default("{\"inApp\":true,\"emailDigestSimulated\":true,\"smsCriticalSimulated\":false}")
+  active                   Boolean  @default(true)
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  @@unique([userId, residentId])
+  @@index([residentId])
+}
+
+model ConsentSetting {
+  id              String   @id @default(cuid())
+  residentId      String
+  resident        Resident @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  scope           String
+  granted         Boolean  @default(true)
+  description     String
+  updatedByUserId String?
+  updatedAt       DateTime @updatedAt
+
+  @@unique([residentId, scope])
+}
+
+model Device {
+  id               String        @id @default(cuid())
+  residentId       String
+  resident         Resident      @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  name             String
+  deviceType       String
+  room             String
+  status           String        @default("simulated")
+  connectionState  String        @default("simulated_active")
+  lastEventAt      DateTime?
+  batteryPct       Int?
+  dataQualityPct   Int           @default(98)
+  enabled            Boolean       @default(true)
+  manufacturerSpec   String
+  capabilitiesJson   String
+  isFutureAdapter    Boolean       @default(false)
+  isAttachedHardware Boolean       @default(false)
+  apiKeyHash         String?       @unique
+  apiKeyPrefix       String?
+  createdAt          DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  events           SensorEvent[]
+
+  @@index([residentId])
+}
+
+model SensorEvent {
+  id               String   @id @default(cuid())
+  eventId          String   @unique
+  residentId       String
+  resident         Resident @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  deviceId         String?
+  device           Device?  @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+  timestamp        DateTime
+  localDate        String
+  minuteOfDay      Int
+  bucket5Min       Int
+  eventType        String
+  activityCategory String
+  sourceDevice     String
+  sourceType       String
+  room             String?
+  durationSeconds  Int?
+  confidence       Float
+  provenance       String
+  consentScope     String
+  scenarioTag      String?
+  metadataJson     String?
+  ingestedAt       DateTime @default(now())
+
+  @@index([residentId, timestamp])
+  @@index([residentId, localDate])
+  @@index([residentId, activityCategory])
+}
+
+model Alert {
+  id                    String    @id @default(cuid())
+  dedupeKey             String    @unique
+  residentId            String
+  resident              Resident  @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  category              String
+  severity              String
+  status                String    @default("open")
+  title                 String
+  relevantActivity      String
+  timestamp             DateTime
+  historicalComparison  String
+  confidence            Int
+  reasonForDetection    String
+  supportingSensorsJson String    @default("[]")
+  recommendedAction     String
+  mitigationTagsJson    String    @default("[]")
+  evidenceJson          String    @default("{}")
+  suppressed            Boolean   @default(false)
+  suppressionReason     String?
+  snoozedUntil          DateTime?
+  contextLabel          String?
+  handledByUserId       String?
+  handledAt             DateTime?
+  resolutionNote        String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([residentId, status])
+  @@index([residentId, category])
+  @@index([timestamp])
+}
+
+model SystemConfig {
+  id                      String   @id @default("default")
+  robustZThreshold        Float    @default(2.5)
+  iqrMultiplier           Float    @default(1.5)
+  delayedWakeMinutes      Int      @default(60)
+  repeatedBurstWindowMin  Int      @default(90)
+  repeatedBurstMinCount   Int      @default(4)
+  lotarWindowDays         Int      @default(15)
+  minCorroborationSources Int      @default(2)
+  aggregationIntervalMin  Int      @default(5)
+  showClinicalDisclaimer  Boolean  @default(true)
+  updatedByUserId         String?
+  updatedAt               DateTime @updatedAt
+}
+
+model ReportRecord {
+  id                String   @id @default(cuid())
+  residentId        String
+  resident          Resident @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  generatedByUserId String
+  reportType        String
+  title             String
+  periodStart       String
+  periodEnd         String
+  summaryJson       String
+  createdAt         DateTime @default(now())
+
+  @@index([residentId, createdAt])
+}
+
+model DeletionRequest {
+  id                String    @id @default(cuid())
+  residentId        String
+  resident          Resident  @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  requestedByUserId String
+  scope             String
+  status            String    @default("pending")
+  reason            String?
+  createdAt         DateTime  @default(now())
+  resolvedAt        DateTime?
+
+  @@index([residentId])
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  actorUserId  String?
+  actorRole    String?
+  actorName    String?
+  action       String
+  resourceType String
+  resourceId   String?
+  residentId   String?
+  outcome      String
+  detailsJson  String?
+  ipHint       String?
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([residentId])
+  @@index([action])
+}
