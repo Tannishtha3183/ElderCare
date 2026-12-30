@@ -9,6 +9,7 @@
   <a href="#13-verification-limitations--roadmap"><img src="https://img.shields.io/badge/Vitest-20%2F20_Passing-778568?style=flat-square" alt="Vitest 20/20 Passing" /></a>
   <a href="#6-prototype-workflow--live-screenshots"><img src="https://img.shields.io/badge/Languages-12_(100%25_UI)-654735?style=flat-square" alt="12 Languages" /></a>
   <a href="#10-security-database--api-overview"><img src="https://img.shields.io/badge/Cameras-Zero-A85E43?style=flat-square" alt="Zero Cameras" /></a>
+  <a href="docs/ElderCare-Pitch-Deck.pdf"><img src="https://img.shields.io/badge/Pitch_Deck-PDF_(4_Slides)-D8C2A0?style=flat-square&labelColor=654735" alt="Pitch Deck PDF" /></a>
 </p>
 
 ---
@@ -413,6 +414,7 @@ ElderCare/
 ├── docs/
 │   ├── assets/                        # 5 bespoke 2x Retina editorial README graphics
 │   ├── screenshots/                   # 6 real verified app screenshots
+│   ├── ElderCare-Pitch-Deck.pdf       # Team Shakthi 4-slide ideathon pitch deck
 │   ├── SENSOR_CONNECTION_STEPS.md     # Wiring, ESP32, Pi, Home Assistant & troubleshooting
 │   ├── DEPLOYMENT.md                  # Vercel, Render, Docker & production checklist
 │   ├── ARCHITECTURE.md                # System architecture & Option C design
@@ -447,4 +449,4 @@ ElderCare/
 - **Not a medical device:** ElderCare provides everyday routine awareness only. It does not diagnose, treat, prevent, or monitor medical conditions and does **not** claim HIPAA, CE, or FDA compliance.
 - **No automated emergency dispatch:** Alerts always require human judgment and manual action.
 - **Synthetic demo data:** All seeded accounts and events are fictional and anonymized.
-- **Credits & License:** Built for **SolveSphere 2026 — AI & DS Ideathon (Problem Statement P01: Quiet Decline at Home)**. No open-source license file is currently attached; all rights remain reserved by the repository author until a license is chosen.
+- **Credits & License:** Built by **Team Shakthi (Tannishtha · Spoorthi)** for **SolveSphere 2026 — AI & DS Ideathon (Problem Statement P01: Quiet Decline at Home)**. Pitch deck: [`docs/ElderCare-Pitch-Deck.pdf`](docs/ElderCare-Pitch-Deck.pdf). No open-source license file is currently attached; all rights remain reserved by the authors until a license is chosen.
