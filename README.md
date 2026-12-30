@@ -6,46 +6,50 @@
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16.5-654735?style=flat-square&logo=next.js&logoColor=F7F1E6" alt="Next.js 16.5" /></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.8-778568?style=flat-square&logo=typescript&logoColor=F7F1E6" alt="TypeScript 5.8" /></a>
   <a href="https://www.prisma.io/"><img src="https://img.shields.io/badge/Prisma_6-SQLite_%7C_PostgreSQL-A85E43?style=flat-square&logo=prisma&logoColor=F7F1E6" alt="Prisma 6" /></a>
-  <a href="#12-verification-limitations--roadmap"><img src="https://img.shields.io/badge/Vitest-20%2F20_Passing-778568?style=flat-square" alt="Vitest 20/20 Passing" /></a>
-  <a href="#5-core-features--screenshots"><img src="https://img.shields.io/badge/Languages-12_(100%25_UI)-654735?style=flat-square" alt="12 Languages" /></a>
-  <a href="#9-security-database--api-overview"><img src="https://img.shields.io/badge/Cameras-Zero-A85E43?style=flat-square" alt="Zero Cameras" /></a>
+  <a href="#13-verification-limitations--roadmap"><img src="https://img.shields.io/badge/Vitest-20%2F20_Passing-778568?style=flat-square" alt="Vitest 20/20 Passing" /></a>
+  <a href="#6-prototype-workflow--live-screenshots"><img src="https://img.shields.io/badge/Languages-12_(100%25_UI)-654735?style=flat-square" alt="12 Languages" /></a>
+  <a href="#10-security-database--api-overview"><img src="https://img.shields.io/badge/Cameras-Zero-A85E43?style=flat-square" alt="Zero Cameras" /></a>
 </p>
 
 ---
 
 ## Table of Contents
 
-1. [Problem Statement](#1-problem-statement)
+1. [Who Faces the Problem & Why It Matters](#1-who-faces-the-problem--why-it-matters)
 2. [Solution & Real-World Use](#2-solution--real-world-use)
 3. [Uniqueness — How ElderCare Differs](#3-uniqueness--how-eldercare-differs)
-4. [End-to-End Workflow](#4-end-to-end-workflow)
-5. [Core Features & Screenshots](#5-core-features--screenshots)
-6. [Algorithms & Statistical Methods](#6-algorithms--statistical-methods)
-7. [Hardware & Sensor Integration](#7-hardware--sensor-integration)
-8. [Tech Stack](#8-tech-stack)
-9. [Security, Database & API Overview](#9-security-database--api-overview)
-10. [How to Use (Quick Start & Demo Accounts)](#10-how-to-use-quick-start--demo-accounts)
-11. [Deployment](#11-deployment)
-12. [Verification, Limitations & Roadmap](#12-verification-limitations--roadmap)
-13. [Project Structure & Documentation](#13-project-structure--documentation)
-14. [Safety Disclaimer & Credits](#14-safety-disclaimer--credits)
+4. [The Data We Use & Where It Comes From](#4-the-data-we-use--where-it-comes-from)
+5. [AI & Data Science Approach](#5-ai--data-science-approach)
+6. [Prototype, Workflow & Live Screenshots](#6-prototype-workflow--live-screenshots)
+7. [Expected Impact, Risks & How We Measure Success](#7-expected-impact-risks--how-we-measure-success)
+8. [Hardware & Sensor Integration](#8-hardware--sensor-integration)
+9. [Tech Stack](#9-tech-stack)
+10. [Security, Database & API Overview](#10-security-database--api-overview)
+11. [How to Use (Quick Start & Demo Accounts)](#11-how-to-use-quick-start--demo-accounts)
+12. [Deployment](#12-deployment)
+13. [Verification, Limitations & Roadmap](#13-verification-limitations--roadmap)
+14. [Project Structure, Documentation & Credits](#14-project-structure-documentation--credits)
 
 ---
 
-## 1. Problem Statement
+## 1. Who Faces the Problem & Why It Matters
 
 **Event:** SolveSphere 2026 — AI & DS Ideathon  
 **Problem ID:** **P01 — Quiet Decline at Home**
 
-Older adults living independently often experience **gradual changes in everyday routines** — waking later, skipping meals, moving less around the house, or waking repeatedly at night — long before an acute medical emergency happens.
+### Who Faces It
+- **Older adults living independently** (or alone during work hours) who want to stay in their own homes with dignity, without cameras watching them or wearables they forget to charge.
+- **Family caregivers** (adult children working full-time or living in another city) who worry about missed meals, late mornings, or slow health changes — yet only learn something is wrong after a crisis or phone call goes unanswered.
+- **Doctors & primary clinicians** who see older adults for short clinic visits and lack objective, day-to-day summaries of how sleep, meals, and movement have changed between appointments.
 
-Existing home monitoring approaches fall short because they:
-- **React only to emergencies** (panic buttons, isolated fall alerts) rather than spotting gradual multi-week drift.
-- **Invade privacy and dignity** (indoor cameras, always-on microphones).
-- **Depend on user memory** (wearables left uncharged on a bedside table).
-- **Use rigid fixed thresholds** (e.g., *"no motion by 8 AM = alarm"*), causing frequent false alarms on rest days, weekends, or when guests visit.
+### Why It Matters
+Gradual changes in everyday routines (**"quiet decline"**) — waking later, skipping meals, reduced movement, or restless nights — often appear **weeks before** a fall, hospitalization, or emergency. Existing approaches miss this window because they:
+- **React only to emergencies** (panic buttons, isolated fall alerts).
+- **Sacrifice privacy and dignity** (indoor cameras, always-on microphones).
+- **Rely on memory** (wearables left uncharged or forgotten).
+- **Trigger alert fatigue** using rigid fixed rules (e.g., *"no motion by 8 AM = alarm"*) that break on weekends, rest days, or when guests visit.
 
-**Goal:** Build a privacy-first, explainable platform that learns each older adult's *own* normal daily routine, distinguishes one-off variations from persistent multi-week changes, and helps families and clinicians respond thoughtfully without intrusive surveillance.
+**Goal:** Learn each individual's *own* normal daily rhythm, distinguish one-off variations from persistent multi-week drift, and keep families and clinicians informed — gently, transparently, and without surveillance.
 
 ---
 
@@ -90,29 +94,67 @@ Existing home monitoring approaches fall short because they:
 
 ---
 
-## 4. End-to-End Workflow
+## 4. The Data We Use & Where It Comes From
+
+ElderCare is **sensor-agnostic** — it decouples analysis from any single device brand through one normalized event schema.
+
+### Data Sources
+| Mode | Source | Provenance Tag | Details |
+| :--- | :--- | :--- | :--- |
+| **Current Demo / Prototype** | Deterministic synthetic generator (`mulberry32`) | `simulated` | `30` days × `4` anonymized Indian households across 5 scenarios (clearly labeled `Sample data` in UI) |
+| **Explicit User Input** | Manual routine logs & older-adult check-ins | `manual_entry` | Context tags (guests, rest day, travel) and simple *"I'm doing well"* confirmations |
+| **Optional Live Hardware** | 10 non-camera ambient sensors (`ESP32`, `Raspberry Pi`, `Home Assistant`) | `consented_integration` | Touch (`TTP223`), IR (`FC-51`), Ultrasonic (`HC-SR04`), Fall Detector (`MPU-6050`/mmWave), PIR, Door/Fridge Contact, Smart Plug, Bed Pad, Smart Pillbox |
+
+### Normalized Event Schema
+Every incoming event stores: `eventId` · `residentId` · `timestamp` (UTC → local timezone, `288 × 5-min` bucket) · `eventType` · `activityCategory` · `sourceDevice` · `room` · `durationSeconds` · `confidence` (`0–1`) · `provenance` · `consentScope`.
+
+### Data We Deliberately Do NOT Collect
+- **No video / cameras** · **No audio / microphones** · **No continuous GPS tracking** · **No real patient/medical records** in demo mode.
+- Passive sensors (IR, Touch, Ultrasonic, PIR) are explicitly **blocked** from asserting `medication_routine` events; only a consented `medication_dispenser` can log pillbox openings.
+
+---
+
+## 5. AI & Data Science Approach
+
+Rather than applying opaque deep learning to tiny per-home histories (14–30 days), ElderCare uses **transparent, reproducible, robust statistics first** — every score in [`src/lib/ai/`](src/lib/ai) is computed directly from the individual's own past data, never random numbers or demographic assumptions.
+
+| Algorithm / Method | Formula / Implementation | Role in ElderCare |
+| :--- | :--- | :--- |
+| **Temporal Bucketing** | `bucket5Min = floor(minuteOfDay / 5)` (`288` slots/day) | Aligns irregular events from multiple sensors in the resident's timezone |
+| **Weekday / Weekend Split** | Separate reference arrays per day type | Prevents normal weekend schedule shifts from causing false alerts |
+| **Median & MAD** | `MAD = median(\|x_i − median(x)\|)` | Outlier-resistant center & spread for personal baselines |
+| **Modified Robust Z-Score** *(Iglewicz–Hoaglin)* | `z = 0.6745 × (x − median) / MAD` *(fallback: `(x − median) / max(IQR / 1.349, minScale)`)* | Detects unusual activity/wake shifts without dividing by zero on steady routines |
+| **Tukey IQR Fences** | `[Q1 − 1.5 × IQR, Q3 + 1.5 × IQR]` | Bounds typical wake-up, meal, and movement counts |
+| **Recurrence Burst Detection** | Sliding count inside configurable window (`repeatedBurstWindowMin`, `repeatedBurstMinCount`) | Flags repeated hallway/bathroom visits corroborated across sources |
+| **Cosine Similarity Regularity** | `100 × (A · B) / (‖A‖ × ‖B‖)` on 24-hour activity vectors | Measures how closely today's *timing* matches the personal routine (`0–100%`) |
+| **OLS Linear Slope** | Ordinary least squares trend slope per day across 15-day window | Quantifies sustained upward or downward direction in LOTAR |
+| **Cohen's *d* Effect Size** | `(mean_recent − mean_baseline) / s_pooled` | Separates meaningful practical shifts from tiny fluctuations |
+| **Context Suppression** | Tag-based rules (guests, rest days, travel, long showers) | Mitigates false positives on known exceptional days |
+| **LOTAR Classification** | `temporary_variation` · `repeated_short_term_anomaly` · `persistent_behavioural_deviation` · `potential_long_term_decline` | Distinguishes off-days from gradual decline without making medical diagnoses |
+| **4-Layer Alert Explainability** | `Observed event → Computed deviation → Model interpretation → Human response` | Makes every notification auditable and easy for families to understand |
+
+**Future research stage (deferred until consented multi-home longitudinal data exists):** LSTM sequence forecasting, Hierarchical Hidden Markov Models (HMM), and routine-aware synthetic augmentation.
+
+---
+
+## 6. Prototype, Workflow & Live Screenshots
 
 <p align="center">
   <img src="docs/assets/readme-pipeline.png" alt="5-stage ElderCare intelligence pipeline" width="100%" />
 </p>
 
-1. **Onboard & Set Consent:** The older adult or primary caregiver creates an account, chooses a language, and sets per-scope sharing consents (e.g., `routine_monitoring`, `clinician_sharing`, `medication_log`).
-2. **Collect Events (Zero Cameras):** Events enter via **attached physical sensors** (`POST /api/events/ingest` with `X-Device-Key`), **manual entries**, or the **5-scenario simulator**.
-3. **Validate & Guard:** The ingestion layer enforces Zod schemas, consent scopes, role boundaries, rate limits, timestamp bounds, and blocks passive sensors (IR/Touch/Ultrasonic) from logging `medication_routine`.
-4. **Normalize into 5-Minute Buckets:** Timestamps convert into the resident's local timezone and map into **`288` five-minute daily buckets** (`floor(minuteOfDay / 5)`).
-5. **Learn Personal Baseline:** Separate **weekday** and **weekend** distributions are computed from historical days using **Median**, **MAD**, and **Tukey IQR fences**.
-6. **Detect Short-Term Anomalies & 15-Day LOTAR Drift:** Today is compared against the baseline for isolated deviations, repeated bursts, or sustained 15-day decline (OLS slope + Cohen's *d* + cosine similarity).
-7. **Deliver Explainable, Human-First Alerts:** Expected contexts (guests, rest days, travel) suppress false alarms; remaining alerts show **4 layers of evidence** so family members choose the next step (`acknowledge`, `resolve`, `snooze`, or `mark as expected`).
+### End-to-End Workflow
+1. **Onboard & Set Consent:** Choose role, language (12 available), and per-scope sharing consents (`routine_monitoring`, `clinician_sharing`, `medication_log`).
+2. **Collect Events (Zero Cameras):** Attached physical sensors (`POST /api/events/ingest` with `X-Device-Key`), manual entries, or the 5-scenario simulator.
+3. **Validate & Guard:** Zod validation, consent checks, RBAC boundaries, rate limits, timestamp bounds, and sensor capability rules.
+4. **Normalize into 5-Minute Buckets:** Resident-timezone alignment into **`288` slots/day**.
+5. **Learn Personal Baseline:** Separate weekday and weekend distributions using Median, MAD, and Tukey IQR fences.
+6. **Detect Anomalies & 15-Day LOTAR Drift:** Compare today and the last 15 days against the personal baseline.
+7. **Deliver Explainable, Human-First Alerts:** Suppress expected contexts; show **4 layers of evidence** so humans choose the next step (`acknowledge`, `resolve`, `snooze`, or `mark as expected`).
 
----
-
-## 5. Core Features & Screenshots
-
-- **Streamlined Public & Auth Flow:** Minimal Indian Heritage welcome page (`/`) leading straight into **Log in / Sign up** (`/` & `/login`), plus secure single-use invitation links (`/invite/[token]`).
-- **14 Complete Authenticated Views:** Overview (`/app`), Family Profiles (`/app/residents`), Daily Routine Timeline (`/app/timeline`), Routine Insights (`/app/intelligence`), Short-Term Anomalies (`/app/anomalies`), 15-Day Patterns / LOTAR (`/app/trends`), Safety & Alerts (`/app/alerts`), Care Circle (`/app/caregivers`), Doctor View (`/app/clinician`), Home Sensors (`/app/devices`), Privacy & Sharing (`/app/privacy`), Reports (`/app/reports`), Settings & Text Size (`/app/settings`), and Try Scenarios Demo Studio (`/app/demo`).
+### Working Prototype Highlights
+- **14 Complete Views:** Overview, Family Profiles, Daily Routine Timeline, Routine Insights, Short-Term Anomalies, 15-Day Patterns (LOTAR), Safety & Alerts, Care Circle, Doctor View, Home Sensors, Privacy & Sharing, Reports (PDF & CSV only), Settings & Text Size, and Try Scenarios Demo Studio (`/app/demo`).
 - **5 Reproducible Demo Scenarios:** Normal Routine · Delayed Morning · Repeated Visits · Gradual 15-Day Decline · Long Inactivity.
-- **Practical Exports Only:** Printable **PDF** summaries (pure TypeScript `%PDF-1.4` generator) and formula-safe **CSV** downloads.
-- **Live Accessibility Controls:** Warm low-saturation palette, high contrast, keyboard focus rings, reduced-motion CSS, and live **Text Size** preferences.
 - **12 Languages Offline (`100%` Active UI Coverage):** English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Punjabi, Urdu (**RTL**), and Spanish.
 
 <p align="center">
@@ -156,28 +198,40 @@ Existing home monitoring approaches fall short because they:
 
 ---
 
-## 6. Algorithms & Statistical Methods
+## 7. Expected Impact, Risks & How We Measure Success
 
-All calculations live in [`src/lib/ai/`](src/lib/ai), are **100% deterministic** (no random fake AI scores), and produce identical results for identical inputs:
+### Expected Impact
+- **Earlier awareness of quiet decline:** Helps families spot multi-week shifts in sleep, meals, and movement before a crisis forces emergency care.
+- **Preserved dignity & independence:** Zero cameras, zero wearables, and clear consent toggles let older adults stay comfortable at home.
+- **Calmer caregiving:** Context-aware suppression and positive *"all-well"* check-ins reduce anxiety and unnecessary alarm fatigue.
+- **Better doctor conversations:** Printable PDF and CSV routine summaries replace vague *"I think she's been sleeping less"* recollections with dated evidence (always non-diagnostic).
+- **Accessible across India & beyond:** Offline 12-language support (incl. Urdu RTL) and live Text Size controls remove language and readability barriers.
 
-| Algorithm / Method | Formula / Implementation | Role in ElderCare |
+### Key Risks & Mitigations
+| Risk | Why It Matters | Mitigation Built / Planned |
 | :--- | :--- | :--- |
-| **Temporal Bucketing** | `bucket5Min = floor(minuteOfDay / 5)` (`288` slots/day) | Aligns irregular events from multiple sensors in the resident's timezone |
-| **Weekday / Weekend Split** | Separate reference arrays per day type | Prevents normal weekend schedule shifts from causing false alerts |
-| **Median & MAD** | `MAD = median(|x_i − median(x)|)` | Outlier-resistant center & spread for personal baselines |
-| **Modified Robust Z-Score** *(Iglewicz–Hoaglin)* | `z = 0.6745 × (x − median) / MAD` *(fallback: `(x − median) / max(IQR / 1.349, minScale)`)* | Detects unusual activity/wake shifts without dividing by zero on steady routines |
-| **Tukey IQR Fences** | `[Q1 − 1.5 × IQR, Q3 + 1.5 × IQR]` | Bounds typical wake-up, meal, and movement counts |
-| **Recurrence Burst Detection** | Sliding count inside configurable window (`repeatedBurstWindowMin`, `repeatedBurstMinCount`) | Flags repeated hallway/bathroom visits corroborated across sources |
-| **Cosine Similarity Regularity** | `100 × (A · B) / (‖A‖ × ‖B‖)` on 24-hour activity vectors | Measures how closely today's *timing* matches the personal routine (`0–100%`) |
-| **OLS Linear Slope** | Ordinary least squares trend slope per day across 15-day window | Quantifies sustained upward or downward direction in LOTAR |
-| **Cohen's *d* Effect Size** | `(mean_recent − mean_baseline) / s_pooled` | Separates meaningful practical shifts from tiny fluctuations |
-| **Context Suppression** | Tag-based rules (guests, rest days, travel, long showers) | Mitigates false positives on known exceptional days |
-| **LOTAR Classification** | `temporary_variation` · `repeated_short_term_anomaly` · `persistent_behavioural_deviation` · `potential_long_term_decline` | Distinguishes off-days from gradual decline without making medical diagnoses |
-| **4-Layer Alert Explainability** | `Observed event → Computed deviation → Model interpretation → Human response` | Makes every notification auditable and easy for families to understand |
+| **False positives (alert fatigue)** | Caregivers stop trusting alerts if guests or rest days trigger alarms | Separate weekday/weekend baselines, multi-source corroboration, context suppression tags, configurable thresholds |
+| **False negatives / outages** | A missed fall, Wi-Fi outage, or unplugged sensor could delay help | Device `lastEventAt` status tracking, explicit human-first disclaimer (never replaces emergency care), planned offline retry queues |
+| **Privacy or unauthorized access** | Daily routine data is sensitive | Zero cameras/mics/GPS, per-scope consent toggles (`HTTP 403`), household isolation, SHA-256 device keys, redacted audit logs |
+| **Over-trust / clinical misreading** | A statistical deviation could be mistaken for a diagnosis | Non-diagnostic plain language everywhere, 4-layer evidence separating *data* from *human judgment* |
+| **Cold-start & small-sample noise** | New households lack enough history for strong baselines | Data-sufficiency indicator communicates when history is limited; zero demographic stereotyping |
+
+### How We Would Measure Success (Pilot KPIs)
+*(Target evaluation metrics for a consented real-home pilot — not claimed prototype results.)*
+
+| Metric | What It Measures |
+| :--- | :--- |
+| **False-alert rate per resident-week** | Whether baselines & context tags keep alerts calm and trustworthy |
+| **"Mark as expected" ratio** | How often flagged deviations turn out to be legitimate routine changes |
+| **Lead time to human review** | Days between a persistent LOTAR flag and a family/clinician-confirmed change |
+| **Alert acknowledgment latency** | How quickly caregivers view and act on high-priority notifications |
+| **Sensor uptime & dropped-event rate** | Hardware and Wi-Fi reliability across attached homes |
+| **Older-adult comfort & trust score** | Qualitative survey confirming the system feels respectful, not intrusive |
+| **Data-consent retention rate** | Whether older adults keep monitoring active after initial onboarding |
 
 ---
 
-## 7. Hardware & Sensor Integration
+## 8. Hardware & Sensor Integration
 
 <p align="center">
   <img src="docs/assets/readme-sensors.png" alt="10 non-camera sensors supported by ElderCare" width="100%" />
@@ -208,7 +262,7 @@ curl -X POST "https://YOUR_ELDERCARE_DOMAIN/api/events/ingest" \
 
 ---
 
-## 8. Tech Stack
+## 9. Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
@@ -225,7 +279,7 @@ curl -X POST "https://YOUR_ELDERCARE_DOMAIN/api/events/ingest" \
 
 ---
 
-## 9. Security, Database & API Overview
+## 10. Security, Database & API Overview
 
 ### Security & Privacy Controls
 - **Zero silent tracking:** `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
@@ -268,7 +322,7 @@ Full contracts: [`docs/API.md`](docs/API.md) · [`docs/DATA_MODEL.md`](docs/DATA
 
 ---
 
-## 10. How to Use (Quick Start & Demo Accounts)
+## 11. How to Use (Quick Start & Demo Accounts)
 
 **Prerequisites:** Node.js `>= 20` (tested on `v22.20.0`), npm `>= 10`.
 
@@ -313,7 +367,7 @@ npx tsx prisma/seed.ts --force   # Reset local synthetic demo data
 
 ---
 
-## 11. Deployment
+## 12. Deployment
 
 Full step-by-step instructions live in **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)**.
 
@@ -327,7 +381,7 @@ Full step-by-step instructions live in **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.
 
 ---
 
-## 12. Verification, Limitations & Roadmap
+## 13. Verification, Limitations & Roadmap
 
 ### Verified Results
 | Check | Result |
@@ -352,7 +406,7 @@ Full step-by-step instructions live in **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.
 
 ---
 
-## 13. Project Structure & Documentation
+## 14. Project Structure, Documentation & Credits
 
 ```text
 ElderCare/
@@ -388,7 +442,7 @@ ElderCare/
 
 ---
 
-## 14. Safety Disclaimer & Credits
+### Safety Disclaimer & Credits
 
 - **Not a medical device:** ElderCare provides everyday routine awareness only. It does not diagnose, treat, prevent, or monitor medical conditions and does **not** claim HIPAA, CE, or FDA compliance.
 - **No automated emergency dispatch:** Alerts always require human judgment and manual action.
