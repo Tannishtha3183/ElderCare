@@ -3,108 +3,200 @@
 </p>
 
 <p align="center">
-  <a href="#the-difference">Why ElderCare</a> &nbsp;·&nbsp;
-  <a href="#see-it-in-action">Live Screenshots</a> &nbsp;·&nbsp;
-  <a href="#connect-real-sensors">Sensors</a> &nbsp;·&nbsp;
-  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
-  <a href="docs/SENSOR_CONNECTION_STEPS.md">Hardware Guide</a> &nbsp;·&nbsp;
-  <a href="docs/DEPLOYMENT.md">Deploy Guide</a>
-</p>
-
-<p align="center">
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16.5-654735?style=flat-square&logo=next.js&logoColor=F7F1E6" alt="Next.js 16.5" /></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.8-778568?style=flat-square&logo=typescript&logoColor=F7F1E6" alt="TypeScript 5.8" /></a>
   <a href="https://www.prisma.io/"><img src="https://img.shields.io/badge/Prisma_6-SQLite_%7C_PostgreSQL-A85E43?style=flat-square&logo=prisma&logoColor=F7F1E6" alt="Prisma 6" /></a>
-  <a href="#verification-limitations--roadmap"><img src="https://img.shields.io/badge/Tests-20%2F20_Passing-778568?style=flat-square" alt="Vitest 20/20 Passing" /></a>
-  <a href="#speak-every-homes-language"><img src="https://img.shields.io/badge/Languages-12_(100%25_UI)-654735?style=flat-square" alt="12 Languages" /></a>
-  <a href="#security-privacy--governance"><img src="https://img.shields.io/badge/Cameras-Zero-A85E43?style=flat-square" alt="Zero Cameras" /></a>
+  <a href="#12-verification-limitations--roadmap"><img src="https://img.shields.io/badge/Vitest-20%2F20_Passing-778568?style=flat-square" alt="Vitest 20/20 Passing" /></a>
+  <a href="#5-core-features--screenshots"><img src="https://img.shields.io/badge/Languages-12_(100%25_UI)-654735?style=flat-square" alt="12 Languages" /></a>
+  <a href="#9-security-database--api-overview"><img src="https://img.shields.io/badge/Cameras-Zero-A85E43?style=flat-square" alt="Zero Cameras" /></a>
 </p>
 
 ---
 
-### Most elderly care technology waits for a siren.
+## Table of Contents
 
-Panic buttons only help after a fall. Cameras strip away the comfort of home. Fixed threshold rules cry wolf every time a grandparent sleeps in on a Sunday or hosts family for tea.
-
-**ElderCare listens to the rhythm of ordinary days instead.**  
-It learns what *normal* looks like for **each individual** — morning tea, meals, rest, and movement — catches slow 15-day changes before they become a crisis, and keeps families and trusted doctors informed **without a single camera, microphone, or GPS tracker**.
-
-> **Honest prototype note:** Demo mode runs on anonymized synthetic households and clearly labeled sample data. ElderCare is **not** a medical diagnostic tool, **never** calls emergency services automatically, and keeps humans in charge of every decision.
+1. [Problem Statement](#1-problem-statement)
+2. [Solution & Real-World Use](#2-solution--real-world-use)
+3. [Uniqueness — How ElderCare Differs](#3-uniqueness--how-eldercare-differs)
+4. [End-to-End Workflow](#4-end-to-end-workflow)
+5. [Core Features & Screenshots](#5-core-features--screenshots)
+6. [Algorithms & Statistical Methods](#6-algorithms--statistical-methods)
+7. [Hardware & Sensor Integration](#7-hardware--sensor-integration)
+8. [Tech Stack](#8-tech-stack)
+9. [Security, Database & API Overview](#9-security-database--api-overview)
+10. [How to Use (Quick Start & Demo Accounts)](#10-how-to-use-quick-start--demo-accounts)
+11. [Deployment](#11-deployment)
+12. [Verification, Limitations & Roadmap](#12-verification-limitations--roadmap)
+13. [Project Structure & Documentation](#13-project-structure--documentation)
+14. [Safety Disclaimer & Credits](#14-safety-disclaimer--credits)
 
 ---
+
+## 1. Problem Statement
+
+**Event:** SolveSphere 2026 — AI & DS Ideathon  
+**Problem ID:** **P01 — Quiet Decline at Home**
+
+Older adults living independently often experience **gradual changes in everyday routines** — waking later, skipping meals, moving less around the house, or waking repeatedly at night — long before an acute medical emergency happens.
+
+Existing home monitoring approaches fall short because they:
+- **React only to emergencies** (panic buttons, isolated fall alerts) rather than spotting gradual multi-week drift.
+- **Invade privacy and dignity** (indoor cameras, always-on microphones).
+- **Depend on user memory** (wearables left uncharged on a bedside table).
+- **Use rigid fixed thresholds** (e.g., *"no motion by 8 AM = alarm"*), causing frequent false alarms on rest days, weekends, or when guests visit.
+
+**Goal:** Build a privacy-first, explainable platform that learns each older adult's *own* normal daily routine, distinguishes one-off variations from persistent multi-week changes, and helps families and clinicians respond thoughtfully without intrusive surveillance.
+
+---
+
+## 2. Solution & Real-World Use
+
+**ElderCare** uses an **Option C software-first hybrid architecture**: it works immediately with zero hardware (using deterministic synthetic scenarios and manual entries) and seamlessly accepts live HTTPS pushes from low-cost, camera-free home sensors whenever a family chooses to attach them.
+
+### Who Uses ElderCare & How
+
+| User | Primary Use |
+| :--- | :--- |
+| **Older Adult** | Views a calm, large-text summary of their own day, sends simple check-ins, controls exactly what is shared (per-scope consent toggles), exports PDF/CSV data, and requests deletion anytime. |
+| **Family Caregiver** | Monitors connected family profiles, sees whether today matches a normal day or a 15-day drift, reviews plain-language alert explanations, marks expected days (guests/rest), attaches sensors, and downloads PDF/CSV reports. |
+| **Healthcare Professional (Doctor)** | Reviews longitudinal trend charts, baseline comparisons, and 4-layer evidence **strictly** for older adults who explicitly enabled `clinician_sharing`. |
+
+### Everyday Use Cases
+- Detecting a **late morning start** or skipped kitchen/meal activity for a single day without sounding a panic siren.
+- Identifying **repeated nighttime/bathroom trips** corroborated across multiple sensors within a short window.
+- Surfacing a **steady 15-day decline** in meals, wake consistency, and movement so family members can plan a kind check-in call or doctor visit.
+- Receiving calm **"all-well" positive check-ins** when mornings follow the usual rhythm.
+
+---
+
+## 3. Uniqueness — How ElderCare Differs
+
+<p align="center">
+  <img src="docs/assets/readme-scenarios.png" alt="5-scenario comparison: Normal vs Delayed vs Repeated vs 15-Day Decline vs Long Inactivity" width="100%" />
+</p>
+
+| Capability | Panic Buttons | Wearables | Home Cameras | Fixed-Rule Sensors | **ElderCare** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Detects **gradual 15-day decline** | ✗ | Partial | Rare | ✗ | **✓ LOTAR sliding window** |
+| Learns each person's **own** routine | ✗ | Partial | ✗ | ✗ | **✓ Weekday & weekend** |
+| **Zero cameras / zero microphones** | ✓ | ✓ | ✗ | ✓ | **✓ Strictly camera-free** |
+| Works **without buying hardware first** | ✗ | ✗ | ✗ | ✗ | **✓ Option C hybrid** |
+| Open **ESP32 / Pi / HA** sensor webhook | ✗ | ✗ | ✗ | Vendor-locked | **✓ Per-device `X-Device-Key`** |
+| Suppresses **expected off-days** | — | Poor | Poor | Poor | **✓ Context-aware tags** |
+| Explains **why** an alert triggered | ✗ | ✗ | ✗ | Generic | **✓ 4-layer evidence** |
+| **Positive "all-well" check-ins** | ✗ | ✗ | ✗ | Rare | **✓ Built in** |
+| Per-scope **older-adult consent gates** | Minimal | Minimal | Minimal | Minimal | **✓ Server-enforced (`403`)** |
+| **12 languages** with **Urdu RTL** | Rare | Rare | Rare | Rare | **✓ 100% active UI** |
+
+---
+
+## 4. End-to-End Workflow
 
 <p align="center">
   <img src="docs/assets/readme-pipeline.png" alt="5-stage ElderCare intelligence pipeline" width="100%" />
 </p>
 
+1. **Onboard & Set Consent:** The older adult or primary caregiver creates an account, chooses a language, and sets per-scope sharing consents (e.g., `routine_monitoring`, `clinician_sharing`, `medication_log`).
+2. **Collect Events (Zero Cameras):** Events enter via **attached physical sensors** (`POST /api/events/ingest` with `X-Device-Key`), **manual entries**, or the **5-scenario simulator**.
+3. **Validate & Guard:** The ingestion layer enforces Zod schemas, consent scopes, role boundaries, rate limits, timestamp bounds, and blocks passive sensors (IR/Touch/Ultrasonic) from logging `medication_routine`.
+4. **Normalize into 5-Minute Buckets:** Timestamps convert into the resident's local timezone and map into **`288` five-minute daily buckets** (`floor(minuteOfDay / 5)`).
+5. **Learn Personal Baseline:** Separate **weekday** and **weekend** distributions are computed from historical days using **Median**, **MAD**, and **Tukey IQR fences**.
+6. **Detect Short-Term Anomalies & 15-Day LOTAR Drift:** Today is compared against the baseline for isolated deviations, repeated bursts, or sustained 15-day decline (OLS slope + Cohen's *d* + cosine similarity).
+7. **Deliver Explainable, Human-First Alerts:** Expected contexts (guests, rest days, travel) suppress false alarms; remaining alerts show **4 layers of evidence** so family members choose the next step (`acknowledge`, `resolve`, `snooze`, or `mark as expected`).
+
 ---
 
-## The Difference
+## 5. Core Features & Screenshots
+
+- **Streamlined Public & Auth Flow:** Minimal Indian Heritage welcome page (`/`) leading straight into **Log in / Sign up** (`/` & `/login`), plus secure single-use invitation links (`/invite/[token]`).
+- **14 Complete Authenticated Views:** Overview (`/app`), Family Profiles (`/app/residents`), Daily Routine Timeline (`/app/timeline`), Routine Insights (`/app/intelligence`), Short-Term Anomalies (`/app/anomalies`), 15-Day Patterns / LOTAR (`/app/trends`), Safety & Alerts (`/app/alerts`), Care Circle (`/app/caregivers`), Doctor View (`/app/clinician`), Home Sensors (`/app/devices`), Privacy & Sharing (`/app/privacy`), Reports (`/app/reports`), Settings & Text Size (`/app/settings`), and Try Scenarios Demo Studio (`/app/demo`).
+- **5 Reproducible Demo Scenarios:** Normal Routine · Delayed Morning · Repeated Visits · Gradual 15-Day Decline · Long Inactivity.
+- **Practical Exports Only:** Printable **PDF** summaries (pure TypeScript `%PDF-1.4` generator) and formula-safe **CSV** downloads.
+- **Live Accessibility Controls:** Warm low-saturation palette, high contrast, keyboard focus rings, reduced-motion CSS, and live **Text Size** preferences.
+- **12 Languages Offline (`100%` Active UI Coverage):** English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Punjabi, Urdu (**RTL**), and Spanish.
 
 <p align="center">
-  <img src="docs/assets/readme-scenarios.png" alt="5-scenario comparison: Normal vs Delayed vs Repeated vs 15-Day Decline vs Inactivity" width="100%" />
+  <img src="docs/assets/readme-languages.png" alt="12 languages supported offline with 100 percent active UI coverage including Urdu RTL" width="100%" />
 </p>
 
-| | Emergency Buttons | Indoor Cameras | Fixed Thresholds | **ElderCare** |
-| :--- | :---: | :---: | :---: | :---: |
-| Catches **gradual 15-day drift** | ✗ | Rare | ✗ | **✓ LOTAR window** |
-| Learns each person's **own** schedule | ✗ | ✗ | ✗ | **✓ Weekday & weekend** |
-| **Zero cameras** & dignified privacy | ✓ | ✗ | ✓ | **✓ Strictly camera-free** |
-| Works **before buying hardware** | ✗ | ✗ | ✗ | **✓ Option C hybrid** |
-| Connects **DIY ESP32 / Pi / HA** sensors | ✗ | ✗ | Locked | **✓ Open HTTPS webhook** |
-| Suppresses **expected off-days** (guests, rest) | — | Poor | Poor | **✓ Context-aware** |
-| Explains **why** an alert fired | ✗ | ✗ | Generic | **✓ 4-layer reasoning** |
-| Sends **"all-well" positive check-ins** | ✗ | ✗ | Rare | **✓ Built in** |
-
----
-
-## See It in Action
-
-*Real captures from the running ElderCare application — zero mockups.*
+### Live Application Captures
 
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
       <img src="docs/screenshots/landing.png" alt="ElderCare welcome and login page" /><br/>
-      <sub><b>Warm Welcome &amp; Inline Auth</b> — Arched heritage art straight into Log in / Sign up</sub>
+      <sub><b>Welcome &amp; Inline Login / Sign up</b></sub>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="docs/screenshots/dashboard-hi.png" alt="ElderCare Hindi caregiver dashboard" /><br/>
-      <sub><b>Caregiver Home (Hindi)</b> — Indian profiles, match %, and 5-scenario switcher</sub>
+      <sub><b>Family Caregiver Dashboard (Hindi)</b></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
       <img src="docs/screenshots/sensors-key.png" alt="One-time X-Device-Key and ESP32/Python/curl snippets" /><br/>
-      <sub><b>One-Time Sensor Key</b> — Auto-generated <code>curl</code>, <code>ESP32</code> &amp; <code>Python</code> code</sub>
+      <sub><b>One-Time Sensor Key &amp; Snippets</b></sub>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="docs/screenshots/sensors-live.png" alt="Attached sensor online live view" /><br/>
-      <sub><b>Live Attached Hardware</b> — Online status, test signal, key rotation &amp; guide download</sub>
+      <sub><b>Live Attached Hardware &amp; Guide Button</b></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
       <img src="docs/screenshots/privacy-ta.png" alt="Tamil consent and privacy controls" /><br/>
-      <sub><b>Consent Controls (Tamil)</b> — Per-scope sharing enforced on every API route</sub>
+      <sub><b>Consent &amp; Sharing Controls (Tamil)</b></sub>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="docs/screenshots/reports-ur-rtl.png" alt="Urdu RTL PDF and CSV reports" /><br/>
-      <sub><b>Automatic RTL Layout (Urdu)</b> — Printable PDF &amp; formula-safe CSV exports</sub>
+      <sub><b>Reports in Urdu (Automatic RTL)</b></sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## Connect Real Sensors
+## 6. Algorithms & Statistical Methods
+
+All calculations live in [`src/lib/ai/`](src/lib/ai), are **100% deterministic** (no random fake AI scores), and produce identical results for identical inputs:
+
+| Algorithm / Method | Formula / Implementation | Role in ElderCare |
+| :--- | :--- | :--- |
+| **Temporal Bucketing** | `bucket5Min = floor(minuteOfDay / 5)` (`288` slots/day) | Aligns irregular events from multiple sensors in the resident's timezone |
+| **Weekday / Weekend Split** | Separate reference arrays per day type | Prevents normal weekend schedule shifts from causing false alerts |
+| **Median & MAD** | `MAD = median(|x_i − median(x)|)` | Outlier-resistant center & spread for personal baselines |
+| **Modified Robust Z-Score** *(Iglewicz–Hoaglin)* | `z = 0.6745 × (x − median) / MAD` *(fallback: `(x − median) / max(IQR / 1.349, minScale)`)* | Detects unusual activity/wake shifts without dividing by zero on steady routines |
+| **Tukey IQR Fences** | `[Q1 − 1.5 × IQR, Q3 + 1.5 × IQR]` | Bounds typical wake-up, meal, and movement counts |
+| **Recurrence Burst Detection** | Sliding count inside configurable window (`repeatedBurstWindowMin`, `repeatedBurstMinCount`) | Flags repeated hallway/bathroom visits corroborated across sources |
+| **Cosine Similarity Regularity** | `100 × (A · B) / (‖A‖ × ‖B‖)` on 24-hour activity vectors | Measures how closely today's *timing* matches the personal routine (`0–100%`) |
+| **OLS Linear Slope** | Ordinary least squares trend slope per day across 15-day window | Quantifies sustained upward or downward direction in LOTAR |
+| **Cohen's *d* Effect Size** | `(mean_recent − mean_baseline) / s_pooled` | Separates meaningful practical shifts from tiny fluctuations |
+| **Context Suppression** | Tag-based rules (guests, rest days, travel, long showers) | Mitigates false positives on known exceptional days |
+| **LOTAR Classification** | `temporary_variation` · `repeated_short_term_anomaly` · `persistent_behavioural_deviation` · `potential_long_term_decline` | Distinguishes off-days from gradual decline without making medical diagnoses |
+| **4-Layer Alert Explainability** | `Observed event → Computed deviation → Model interpretation → Human response` | Makes every notification auditable and easy for families to understand |
+
+---
+
+## 7. Hardware & Sensor Integration
 
 <p align="center">
   <img src="docs/assets/readme-sensors.png" alt="10 non-camera sensors supported by ElderCare" width="100%" />
 </p>
 
-Open **Home Sensors → Attach sensor** inside the app, pick your room and sensor type, and paste the one-time `X-Device-Key` into your device:
+| Sensor Type | `deviceType` | Example Hardware | Primary Activity Cue | Safety Guardrail |
+| :--- | :--- | :--- | :--- | :--- |
+| **Touch Sensor** | `touch_sensor` | TTP223 capacitive pad | `wake_up` / `daily_movement` | Blocked from `medication_routine` |
+| **IR Sensor** | `ir_sensor` | FC-51 / TCRT5000 | `room_transition` | Blocked from `medication_routine` |
+| **Ultrasonic Sensor** | `ultrasonic_sensor` | HC-SR04 / JSN-SR04T | `daily_movement` (`distanceCm`) | Use 1kΩ/2kΩ divider on 5V `ECHO` |
+| **Fall Detector** | `fall_detector` | MPU-6050 IMU / mmWave radar | `inactivity_alert` | Non-camera; human check-in alert only |
+| **PIR Motion** | `pir_motion` | HC-SR501 / AM312 | `daily_movement` | Room movement cue only |
+| **Door Contact** | `door_contact` | MC-38 magnetic reed | `room_transition` | Main / bathroom door transition |
+| **Fridge Contact** | `fridge_contact` | MC-38 magnetic reed | `refrigerator_interaction` | Meal-time activity cue |
+| **Smart Plug** | `smart_plug` | Power-monitoring plug | `meal_preparation` | Kettle / stove usage cue |
+| **Under-Bed Pad** | `bed_pressure` | FSR / bed-mat sensor | `sleep_rest` | Rest & wake boundary cue |
+| **Smart Pillbox** | `medication_dispenser` | Lid-switch box | `medication_routine` | Requires `medication_log` consent ON |
 
+### Quick Hardware Push Test
 ```bash
 curl -X POST "https://YOUR_ELDERCARE_DOMAIN/api/events/ingest" \
   -H "Content-Type: application/json" \
@@ -112,98 +204,38 @@ curl -X POST "https://YOUR_ELDERCARE_DOMAIN/api/events/ingest" \
   -d '{"eventType":"ultrasonic_presence","activityCategory":"daily_movement","distanceCm":48,"confidence":0.94}'
 ```
 
-- **ESP32 wiring & Arduino sketches** (including the 5V→3.3V divider warning for `HC-SR04`)
-- **Raspberry Pi Python bridge** & **Home Assistant YAML** for Zigbee / BLE / Matter / MQTT
-- **Safety built in:** Passive sensors (IR, Touch, Ultrasonic) are blocked from claiming `medication_routine`; Fall Detectors create human check-in alerts only — never auto-dialing EMS.
-
-**Read the full step-by-step guide → [`docs/SENSOR_CONNECTION_STEPS.md`](docs/SENSOR_CONNECTION_STEPS.md)** *(also downloadable inside `/app/devices` via **Connection guide**).*
+*Full wiring diagrams, ESP32 Arduino sketch, Raspberry Pi Python script, Home Assistant YAML (for Zigbee/BLE/Matter/MQTT), and troubleshooting live in **[`docs/SENSOR_CONNECTION_STEPS.md`](docs/SENSOR_CONNECTION_STEPS.md)** (also downloadable in `/app/devices`).*
 
 ---
 
-## Speak Every Home's Language
+## 8. Tech Stack
 
-<p align="center">
-  <img src="docs/assets/readme-languages.png" alt="12 languages supported offline with 100 percent active UI coverage including Urdu RTL" width="100%" />
-</p>
-
----
-
-## Quick Start
-
-Run the entire platform locally in under 2 minutes — **zero paid API keys, zero hardware required.**
-
-```bash
-git clone https://github.com/Tannishtha3183/ElderCare.git
-cd ElderCare
-cp .env.example .env
-npm install
-npm run db:setup     # Generates Prisma client, creates SQLite DB, seeds synthetic homes
-npm run dev          # http://localhost:3000
-```
-
-**Sample accounts** *(password: `ElderCareDemo!2026`, or click a role card when `ENABLE_DEMO_AUTH="true"`)*:
-
-| Role | Account | Email | What You See |
-| :--- | :--- | :--- | :--- |
-| **Family Caregiver** | Priya Nair | `priya.caregiver@eldercare.demo` | `RES-01` Lakshmi Iyer · `RES-02` Rajesh Kulkarni · `RES-03` Kamala Deshmukh + Demo Studio |
-| **Household B** | Suresh Verma | `suresh.verma@eldercare.demo` | Isolated household (`RES-04` Mohan Verma) proving zero cross-tenant leaks |
-| **Doctor** | Dr. Ananya Sharma | `dr.sharma@eldercare.demo` | Read-only trends; `RES-02` blocked (`HTTP 403`) by `clinician_sharing = false` |
-| **Older Adult** | Lakshmi Iyer | `lakshmi.iyer@eldercare.demo` | Simple check-in view, Text Size, consent switches, PDF/CSV exports & deletion |
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend Framework** | Next.js 16.5 (App Router, Turbopack), React 19, TypeScript 5.8 |
+| **Styling & Icons** | Tailwind CSS v4, Lucide React, Minimal Indian Heritage CSS tokens |
+| **Data Visualization** | Recharts 3 |
+| **Backend & Validation** | Next.js Route Handlers (REST API), Zod 3 |
+| **Database & ORM** | Prisma 6 — SQLite (`dev.db`) locally, PostgreSQL (`schema.postgres.prisma`) in production |
+| **Auth & Security** | Node `crypto` salted `scrypt`, HMAC-SHA256 cookies, SHA-256 device & invite keys, CSRF `Origin` checks, sliding-window rate limiter, CSP & `Permissions-Policy` |
+| **Exports** | Custom zero-dependency TypeScript `%PDF-1.4` builder (`src/lib/pdf.ts`) + formula-safe CSV |
+| **Localization** | Offline 12-language dictionary (`src/lib/i18n/`, `100%` active UI coverage, Urdu RTL) |
+| **Testing & QA** | Vitest 3 (`20/20` tests) + Playwright headless Chrome visual QA |
+| **Deployment** | `vercel.json` (Vercel + Neon/Supabase), `render.yaml` (Render Blueprint), `Dockerfile`, `docker-compose.postgres.yml` |
 
 ---
 
-## Deep Dive — For Judges & Engineers
+## 9. Security, Database & API Overview
 
-<details>
-<summary><b>1. Three Role Experiences &amp; All 14 App Routes</b></summary>
+### Security & Privacy Controls
+- **Zero silent tracking:** `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+- **Fail-closed production secrets:** App throws explicitly in production runtime if `SESSION_SECRET` is unset or short.
+- **Multi-tenant household isolation:** Server-side scoping on every query, per-resident `ResidentThresholdConfig`, and `[cross-household-redacted]` audit masking.
+- **Consent enforcement:** Turning `clinician_sharing` OFF hides the older adult immediately and returns `HTTP 403` on direct API calls.
+- **Hardware key hygiene:** `ec_dev_...` keys shown **once**, stored only as unique SHA-256 hashes, instant revocation on rotation, monotonic `lastEventAt`, and sanitized metadata capped at `2048` bytes.
+- **Export protection:** CSV formula-injection neutralization (`csvCell()`) prevents spreadsheet execution attacks.
 
-<br/>
-
-- **Older Adult (`resident`):** Accessible calm home view, live Text Size control, one-tap check-in, full consent/sharing toggles, PDF/CSV data export, retention & deletion requests.
-- **Family Caregiver (`caregiver`):** Multi-resident overview, Daily Routine timeline, 15-Day Patterns (LOTAR), Safety & Alerts triage (`acknowledge`, `resolve`, `snooze`, `expected`), Care Circle hashed invitations, sensor attachment & key rotation, PDF/CSV reports, and Demo Studio.
-- **Doctor (`clinician`):** Read-only analytical summaries strictly gated to older adults who enabled `clinician_sharing`.
-
-**Routes:** `/` · `/login` · `/invite/[token]` · `/app` · `/app/residents` · `/app/timeline` · `/app/intelligence` · `/app/anomalies` · `/app/trends` · `/app/alerts` · `/app/caregivers` · `/app/clinician` · `/app/devices` · `/app/privacy` · `/app/reports` · `/app/settings` · `/app/demo`
-
-</details>
-
-<details>
-<summary><b>2. Statistical &amp; AI Methodology (Zero Black Boxes)</b></summary>
-
-<br/>
-
-Every score in [`src/lib/ai/`](src/lib/ai) is deterministic and reproducible from the same seed:
-
-- **Temporal Alignment:** Resident-timezone conversion into **`288` five-minute buckets/day** (`floor(minuteOfDay / 5)`).
-- **Personalized Baseline:** Separate **weekday** and **weekend** distributions using **Median**, **Q1/Q3**, **IQR**, and **MAD** (one off-day never skews a person's baseline).
-- **Modified Robust Z-Score (Iglewicz–Hoaglin):** `z = 0.6745 × (x − median) / MAD`, falling back cleanly to `IQR / 1.349` when `MAD = 0`.
-- **Tukey Outlier Fences:** `[Q1 − 1.5 × IQR, Q3 + 1.5 × IQR]`.
-- **Regularity Index:** **Cosine similarity** between 24-hour activity vectors (`0–100%`).
-- **LOTAR 15-Day Sliding Window:** **OLS linear slope** per day + **Cohen's *d*** effect size classifying `temporary_variation`, `repeated_short_term_anomaly`, `persistent_behavioural_deviation`, or `potential_long_term_decline`.
-- **4-Layer Alert Explainability:** `(1) Observed event` → `(2) Computed deviation` → `(3) Model interpretation` → `(4) Human response`.
-
-Full math and limitations: [`docs/AI_METHODOLOGY.md`](docs/AI_METHODOLOGY.md).
-
-</details>
-
-<details>
-<summary><b>3. Security, Privacy &amp; Governance</b></summary>
-
-<br/>
-
-- **Passwords &amp; Sessions:** Salted `scrypt` hashing (`timingSafeEqual`), HMAC-SHA256 signed `HttpOnly` / `SameSite=Lax` cookies; production runtime fails closed if `SESSION_SECRET` is unset or weak.
-- **Multi-Tenant Isolation:** Household-scoped DB queries, primary vs. secondary caregiver boundaries, per-resident `ResidentThresholdConfig`, and `[cross-household-redacted]` audit masking.
-- **Hardware Key Security:** `ec_dev_...` keys displayed **once**, stored strictly as unique SHA-256 hashes; instant revocation on rotation; monotonic `lastEventAt`; sanitized metadata capped at `2048` bytes.
-- **Invitations:** CSPRNG single-use tokens stored as SHA-256 hashes with expiry and revocation.
-- **Web &amp; Export Hardening:** CSRF `Origin` checks, sliding-window rate limits, strict CSP, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and CSV formula-injection neutralization (`csvCell()`).
-
-</details>
-
-<details>
-<summary><b>4. Database Schema &amp; REST API Overview</b></summary>
-
-<br/>
-
+### Database Entity Relationship
 ```mermaid
 erDiagram
   User ||--o{ CaregiverAssignment : holds
@@ -219,106 +251,146 @@ erDiagram
   Resident ||--o{ Invitation : invites
   Device ||--o{ SensorEvent : emits
 ```
+*(Standalone operational models: `SystemConfig`, `AuditLog`.)*
 
-Standalone tables: `SystemConfig` and `AuditLog`. Full SQLite/PostgreSQL schema parity (`prisma/schema.prisma` & `prisma/schema.postgres.prisma`).
-
-**Key Endpoints:** `GET /api/health` · `/api/auth/{register,login,logout,me,demo}` · `/api/residents/[id]/{,analysis,events}` · `GET/POST /api/devices` · `PATCH/DELETE /api/devices/[id]` · `POST /api/devices/[id]/rotate-key` · `POST /api/events/ingest` *(dual auth: `X-Device-Key` or session)* · `/api/alerts/[id]` · `/api/simulation/{scenario,demo-action}` · `/api/caregivers` · `/api/invitations/**` · `/api/privacy/{consents,deletion,export}` · `/api/reports/[id]/export?format=pdf|csv` · `/api/settings` · `/api/audit`.
+### Core REST API Routes
+| Group | Endpoints |
+| :--- | :--- |
+| **Health** | `GET /api/health` |
+| **Auth** | `POST /api/auth/register` · `POST /api/auth/login` · `POST /api/auth/logout` · `GET /api/auth/me` · `POST /api/auth/demo` |
+| **Residents & AI** | `GET /api/residents` · `GET /api/residents/[id]` · `GET /api/residents/[id]/analysis` · `GET /api/residents/[id]/events` |
+| **Sensors & Push** | `GET / POST /api/devices` · `PATCH / DELETE /api/devices/[id]` · `POST /api/devices/[id]/rotate-key` · `POST /api/events/ingest` |
+| **Alerts & Demo** | `GET /api/alerts` · `PATCH /api/alerts/[id]` · `POST /api/simulation/scenario` · `POST /api/simulation/demo-action` |
+| **Care & Privacy** | `/api/caregivers` · `/api/invitations/**` · `/api/privacy/{consents,deletion,export}` |
+| **Reports & Audit** | `GET / POST /api/reports` · `GET /api/reports/[id]/export?format=pdf\|csv` · `GET / PATCH /api/settings` · `GET /api/audit` |
 
 Full contracts: [`docs/API.md`](docs/API.md) · [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md).
 
-</details>
+---
 
-<details>
-<summary><b>5. Deployment Playbook &amp; Environment Variables</b></summary>
+## 10. How to Use (Quick Start & Demo Accounts)
 
-<br/>
+**Prerequisites:** Node.js `>= 20` (tested on `v22.20.0`), npm `>= 10`.
 
-- **Vercel + Neon / Supabase PostgreSQL** *(recommended)*: `vercel.json` automatically invokes `node scripts/prepare-prisma.mjs` to pick `prisma/schema.postgres.prisma` whenever `DATABASE_URL` starts with `postgres://` or `postgresql://`.
-- **Render One-Click Blueprint:** `render.yaml` + multi-stage `Dockerfile` (dynamic `${PORT:-3000}`, `AUTO_PUSH_SCHEMA=true`, `/api/health`).
-- **Docker Compose:** `docker compose -f docker-compose.postgres.yml up --build -d`.
+```bash
+git clone https://github.com/Tannishtha3183/ElderCare.git
+cd ElderCare
+cp .env.example .env
+npm install
+npm run db:setup     # Generates Prisma client, creates SQLite DB, seeds synthetic homes
+npm run dev          # Opens http://localhost:3000
+```
 
-| Variable | Local | Production | Notes |
+### Environment Variables
+| Variable | Local Default | Production | Purpose |
 | :--- | :--- | :--- | :--- |
-| `DATABASE_URL` | `file:./dev.db` | `postgresql://...sslmode=require` | Auto-selects Prisma schema |
-| `SESSION_SECRET` | Dev fallback | **Required (48+ chars)** | Fails closed in prod if unset |
-| `ENABLE_DEMO_AUTH` | `"true"` | **`"false"`** | Hides demo cards & disables `/api/auth/demo` |
-| `FORCE_SECURE_COOKIES` | `"false"` | **`"true"`** | Enforces `Secure` cookies over HTTPS |
-| `ALLOW_INSECURE_LOCAL` | `"true"` | **`"false"`** | Plain-HTTP local `npm run start` only |
+| `DATABASE_URL` | `file:./dev.db` | `postgresql://...sslmode=require` | Auto-selects SQLite vs. PostgreSQL Prisma schema |
+| `SESSION_SECRET` | Dev fallback | **Required (48+ chars)** | HMAC-SHA256 cookie signing key |
+| `ENABLE_DEMO_AUTH` | `"true"` | **`"false"`** | Enables quick demo login cards & `/api/auth/demo` |
+| `FORCE_SECURE_COOKIES` | `"false"` | **`"true"`** | Sends session cookies over HTTPS only |
+| `ALLOW_INSECURE_LOCAL` | `"true"` | **`"false"`** | Only for local plain-HTTP `npm run start` testing |
 | `AUTO_PUSH_SCHEMA` | `"false"` | `"true"` *(Render/Docker)* | Runs `prisma db push --skip-generate` on boot |
 
-Step-by-step instructions: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+### Useful Scripts
+```bash
+npm run typecheck          # Strict TypeScript check
+npm run lint               # Alias for typecheck verification
+npm test                   # Runs Vitest suite (20/20 tests)
+npm run build              # Auto Prisma schema selector + Next.js production build
+npm run check              # typecheck + test + build
+npm run build:postgres     # Force PostgreSQL schema generate + build
+npm run db:postgres:push   # Push PostgreSQL schema to DATABASE_URL
+npx tsx prisma/seed.ts --force   # Reset local synthetic demo data
+```
 
-</details>
+### Synthetic Demo Accounts *(password: `ElderCareDemo!2026`)*
+| Role | Name | Email | What It Demonstrates |
+| :--- | :--- | :--- | :--- |
+| **Family Caregiver** | Priya Nair | `priya.caregiver@eldercare.demo` | `RES-01` **Lakshmi Iyer** (Normal), `RES-02` **Rajesh Kulkarni** (Delayed), `RES-03` **Kamala Deshmukh** (15-Day Drift), Demo Studio & Sensor Attachment |
+| **Household B** | Suresh Verma | `suresh.verma@eldercare.demo` | Isolated household (`RES-04` **Mohan Verma**) proving strict tenant separation |
+| **Doctor** | Dr. Ananya Sharma | `dr.sharma@eldercare.demo` | Read-only trend view; `RES-02` hidden & blocked (`HTTP 403`) by `clinician_sharing = false` |
+| **Older Adult** | Lakshmi Iyer | `lakshmi.iyer@eldercare.demo` | Simple check-in view, consent controls, PDF/CSV exports, retention & deletion |
 
-<details>
-<summary id="verification-limitations--roadmap"><b>6. Verification, Limitations &amp; Roadmap</b></summary>
+---
 
-<br/>
+## 11. Deployment
 
-**Verified right now:**
-- `npm run lint` / `npm run typecheck` — **0 errors**
-- `npm test` (`vitest run`) — **2 files, 20/20 passed**
-- `prisma validate --schema prisma/schema.postgres.prisma` — **Valid**
-- 12-language dictionary coverage — **`100%` across all 12 locales**
-- `npm run build` (via `scripts/prepare-prisma.mjs`) — **Passed**
-- Live `/api/health` & `/sensor-connection-steps.md` — **HTTP `200`**
-- Live hardware cycle (`attach → headless push → rotate → 401 old key → delete`) — **Passed**
-- Playwright visual QA (`1440px`, `1280px`, `768px`, `390px`, EN & HI) — **`0` console errors · `0` page errors · `0` overflows**
+Full step-by-step instructions live in **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)**.
 
-**Honest status matrix:**
-- **Implemented:** 14 app views, 3 role portals, RBAC & consent gates, multi-household isolation, hashed invitations, pure-TS PDF & CSV exports, 12 languages, MAD/IQR/LOTAR engine, 4-layer alerts, Demo Studio, `X-Device-Key` hardware API, deploy configs.
-- **Live-hardware ready:** Touch, IR, Ultrasonic, non-camera Fall Detector, PIR, Door/Fridge, Smart Plug, Bed Pad, Smart Pillbox via ESP32, Raspberry Pi, or Home Assistant.
-- **Simulated:** Pre-seeded 30-day multi-resident streams and battery levels (labeled `Sample data`).
-- **Pre-production gaps:** Live PostgreSQL runtime & RLS test (no local Docker/psql here), Redis/Upstash rate limiter, external email/SMS provider, legal/DPIA & regulatory review.
-- **Research-stage AI:** LSTM, Hierarchical HMM, and synthetic augmentation (planned future research; not bundled).
+1. **Vercel + Neon / Supabase PostgreSQL** *(recommended)*
+   - Import **`Tannishtha3183/ElderCare`** (`vercel.json` runs `node scripts/prepare-prisma.mjs && next build`).
+   - Add `DATABASE_URL`, `SESSION_SECRET`, `ENABLE_DEMO_AUTH="false"`, `FORCE_SECURE_COOKIES="true"`, and `ALLOW_INSECURE_LOCAL="false"`.
+   - Push the schema once: `DATABASE_URL="postgresql://...sslmode=require" npm run db:postgres:push`.
+   - Check readiness at `https://<your-domain>/api/health`.
+2. **Render Blueprint** — Choose **New → Blueprint** (`render.yaml` + multi-stage `Dockerfile` with `${PORT:-3000}` and `AUTO_PUSH_SCHEMA=true`).
+3. **Docker Compose** — Run `docker compose -f docker-compose.postgres.yml up --build -d` after exporting `POSTGRES_PASSWORD` and `SESSION_SECRET`.
 
-</details>
+---
 
-<details>
-<summary><b>7. Repository Structure &amp; Complete Docs Index</b></summary>
+## 12. Verification, Limitations & Roadmap
 
-<br/>
+### Verified Results
+| Check | Result |
+| :--- | :--- |
+| `npm run typecheck` / `npm run lint` | **PASS — 0 errors** |
+| `npm test` (`vitest run`) | **PASS — 2 files, 20/20 passed** |
+| `prisma validate --schema prisma/schema.postgres.prisma` | **PASS — Valid** |
+| 12-language dictionary coverage | **PASS — `100%` across all 12 locales** |
+| `npm run build` (`scripts/prepare-prisma.mjs && next build`) | **PASS** |
+| Live `/api/health` & `/sensor-connection-steps.md` | **PASS — HTTP `200`** |
+| Live hardware cycle (`attach → headless push → rotate → 401 old key → delete`) | **PASS** |
+| Playwright visual QA (`1440px`, `1280px`, `768px`, `390px`, EN & HI) | **PASS — `0` console errors · `0` page errors · `0` overflows** |
+
+### Status & Roadmap
+| Stage | Scope |
+| :--- | :--- |
+| **Implemented** | All 14 app views, 3 role views, RBAC & consent gates, multi-household isolation, hashed invitations, PDF & CSV exports, 12 languages (`100%` UI), 5-min bucketing, MAD/IQR/robust-z baseline, anomaly detection, 15-day LOTAR (OLS + Cohen's *d* + cosine similarity), 4-layer alerts, Demo Studio, `X-Device-Key` hardware ingestion, `vercel.json` / `render.yaml` / `Dockerfile` |
+| **Live-Hardware Ready** | Touch (`TTP223`), IR (`FC-51`), Ultrasonic (`HC-SR04`), non-camera Fall Detector (`MPU-6050` / mmWave), PIR, Door/Fridge Contact, Smart Plug, Bed Pad, Smart Pillbox via ESP32, Raspberry Pi, or Home Assistant bridge |
+| **Simulated in Demo** | Pre-seeded 30-day multi-resident sensor streams, battery levels, and pillbox events (clearly labeled `Sample data`) |
+| **Before Real-Home Production** | Live PostgreSQL runtime & RLS verification (not executed locally without Docker/psql), Redis/Upstash distributed rate limiting, transactional email/SMS provider, legal/DPIA & regulatory review |
+| **Future Research & Integrations** | Native LiDAR, UWB/mmWave radar, floor-vibration adapters, FHIR/EHR contracts, LSTM & Hierarchical HMM sequence models (require consented longitudinal cohorts) |
+
+---
+
+## 13. Project Structure & Documentation
 
 ```text
 ElderCare/
 ├── docs/
-│   ├── assets/                        # Editorial README banners (2x Retina PNGs)
-│   ├── screenshots/                   # Real verified app captures
+│   ├── assets/                        # 5 bespoke 2x Retina editorial README graphics
+│   ├── screenshots/                   # 6 real verified app screenshots
 │   ├── SENSOR_CONNECTION_STEPS.md     # Wiring, ESP32, Pi, Home Assistant & troubleshooting
 │   ├── DEPLOYMENT.md                  # Vercel, Render, Docker & production checklist
-│   ├── ARCHITECTURE.md                # System architecture & Option C blueprint
-│   ├── API.md                         # REST API contracts
-│   ├── DATA_MODEL.md                  # Schema & entity docs
+│   ├── ARCHITECTURE.md                # System architecture & Option C design
+│   ├── API.md                         # REST API reference
+│   ├── DATA_MODEL.md                  # Prisma schema & relationships
 │   └── AI_METHODOLOGY.md              # Statistical formulas, LOTAR & limitations
-├── prisma/                            # schema.prisma, schema.postgres.prisma, seed.ts
-├── public/                            # Hero illustration + downloadable sensor guide
+├── prisma/
+│   ├── schema.prisma                  # Local SQLite schema
+│   ├── schema.postgres.prisma         # Production PostgreSQL schema
+│   ├── seed.ts                        # Deterministic Indian household seed
+│   └── migrations/README.md           # Migration & restore commands
+├── public/
+│   ├── illustrations/hero-couple.jpg  # Landing page hero watercolor illustration
+│   └── sensor-connection-steps.md     # In-app downloadable copy of the sensor guide
 ├── scripts/
 │   └── prepare-prisma.mjs             # Cross-platform SQLite/PostgreSQL Prisma selector
 ├── src/
 │   ├── app/                           # Landing, login, invite, 14 /app views & /api routes
-│   ├── components/                    # Design system, charts, auth forms, shell, i18n
+│   ├── components/                    # UI kit, Charts, AuthFormCard, AppShell, i18n
 │   └── lib/                           # ai/, auth/, i18n/ (12 locales), ingestion/, security/, pdf.ts
-├── tests/                             # auth-security.test.ts · engine.test.ts
-└── Dockerfile · docker-compose.postgres.yml · render.yaml · vercel.json
-```
-
-</details>
-
----
-
-## NPM Scripts
-
-```bash
-npm run dev                # Start local dev server
-npm run check              # Run typecheck + Vitest (20/20) + production build
-npm run build:postgres     # Generate Postgres Prisma client & build
-npm run db:postgres:push   # Push schema to managed PostgreSQL
-npx tsx prisma/seed.ts --force   # Reset local synthetic demo data
+├── tests/
+│   ├── auth-security.test.ts          # Crypto, RBAC, CSV injection, rate limits, device keys
+│   └── engine.test.ts                 # Reproducibility, 5 scenarios, false-positive suppression
+├── Dockerfile · docker-compose.postgres.yml · render.yaml · vercel.json
+└── package.json · tsconfig.json · next.config.ts · vitest.config.ts
 ```
 
 ---
 
-<p align="center">
-  <sub>Built with dignity and restraint for <b>SolveSphere 2026 — AI &amp; DS Ideathon (P01: Quiet Decline at Home)</b>.<br/>
-  No open-source license file is currently attached; all rights remain reserved until one is chosen.</sub>
-</p>
+## 14. Safety Disclaimer & Credits
+
+- **Not a medical device:** ElderCare provides everyday routine awareness only. It does not diagnose, treat, prevent, or monitor medical conditions and does **not** claim HIPAA, CE, or FDA compliance.
+- **No automated emergency dispatch:** Alerts always require human judgment and manual action.
+- **Synthetic demo data:** All seeded accounts and events are fictional and anonymized.
+- **Credits & License:** Built for **SolveSphere 2026 — AI & DS Ideathon (Problem Statement P01: Quiet Decline at Home)**. No open-source license file is currently attached; all rights remain reserved by the repository author until a license is chosen.
