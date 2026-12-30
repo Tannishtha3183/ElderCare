@@ -47,4 +47,4 @@ Compares a configurable recent sliding window (`7`, `15`, or `30` days; default 
 - Passive sensors cannot detect guests vs. residents, food consumption, mood, medication ingestion, or medical conditions.
 - Eating outside the home, travel, or power outages can look like reduced indoor activity.
 - Synthetic demonstration data illustrates algorithm behaviour and is **not** clinical validation.
-- Future LSTM / Hierarchical HMM models (stubbed in `ai-service/lotar_engine.py`) require consented, ethically approved longitudinal multi-home datasets before deployment.
+- Future LSTM / Hierarchical HMM models require consented, ethically approved longitudinal multi-home datasets before deployment.

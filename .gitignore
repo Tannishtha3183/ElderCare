@@ -18,5 +18,3 @@ backups/
 .DS_Store
 Thumbs.db
 next-env.d.ts
-ai-service/__pycache__
-ai-service/.venv

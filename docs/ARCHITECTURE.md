@@ -37,7 +37,7 @@ ElderCare follows **Option C**: a fully functional software-first web platform w
 - `src/lib/simulation/` — Seeded `mulberry32` synthetic generator for 3 distinct residents and 5 scenarios.
 - `src/lib/auth/` — Salted `scrypt` hashing, HMAC-SHA256 session cookies, server-side RBAC, consent scope verification, and audit logging.
 - `src/lib/pipeline.ts` — Orchestrates ingestion → baseline → anomalies → LOTAR → alert persistence without clobbering human triage decisions.
-- `ai-service/` — Optional Python reference implementation matching robust-z parity plus research-stage stubs for LSTM and Hierarchical HMM.
+- `scripts/` — Cross-platform build helper (`prepare-prisma.mjs`) auto-selecting SQLite vs. PostgreSQL Prisma schemas.
 
 ## 3. Architectural Safety Boundaries
 

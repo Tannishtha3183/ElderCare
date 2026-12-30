@@ -3,7 +3,6 @@
 ## SQLite (Local Development & Ideathon Demo)
 - Schema: `prisma/schema.prisma`
 - Setup: `npm run db:setup`
-- Backup: `powershell -ExecutionPolicy Bypass -File scripts/backup-sqlite.ps1`
 - Reset demo data: `npx tsx prisma/seed.ts --force`
 
 ## PostgreSQL (Staging & Production)

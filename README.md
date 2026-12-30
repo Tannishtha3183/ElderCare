@@ -270,7 +270,7 @@ Step-by-step instructions: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 - **Live-hardware ready:** Touch, IR, Ultrasonic, non-camera Fall Detector, PIR, Door/Fridge, Smart Plug, Bed Pad, Smart Pillbox via ESP32, Raspberry Pi, or Home Assistant.
 - **Simulated:** Pre-seeded 30-day multi-resident streams and battery levels (labeled `Sample data`).
 - **Pre-production gaps:** Live PostgreSQL runtime & RLS test (no local Docker/psql here), Redis/Upstash rate limiter, external email/SMS provider, legal/DPIA & regulatory review.
-- **Research-stage AI:** LSTM, Hierarchical HMM, and synthetic augmentation stubs (`ai-service/lotar_engine.py`).
+- **Research-stage AI:** LSTM, Hierarchical HMM, and synthetic augmentation (planned future research; not bundled).
 
 </details>
 
@@ -281,7 +281,6 @@ Step-by-step instructions: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ```text
 ElderCare/
-├── ai-service/lotar_engine.py         # Research-stage Python AI interface stub
 ├── docs/
 │   ├── assets/                        # Editorial README banners (2x Retina PNGs)
 │   ├── screenshots/                   # Real verified app captures
@@ -290,14 +289,11 @@ ElderCare/
 │   ├── ARCHITECTURE.md                # System architecture & Option C blueprint
 │   ├── API.md                         # REST API contracts
 │   ├── DATA_MODEL.md                  # Schema & entity docs
-│   ├── AI_METHODOLOGY.md              # Statistical formulas, LOTAR & limitations
-│   ├── DEMO_GUIDE.md                  # Evaluator walkthrough script
-│   ├── DEMO_LIMITATIONS.md            # Prototype transparency report
-│   ├── RELEASE_AUDIT_RC1.md           # Phase 8 hardening audit
-│   └── PHASE_9_AUDIT.md               # Phase 9 visual QA audit
+│   └── AI_METHODOLOGY.md              # Statistical formulas, LOTAR & limitations
 ├── prisma/                            # schema.prisma, schema.postgres.prisma, seed.ts
-├── public/                            # Minimal Indian Heritage artwork + downloadable guide
-├── scripts/                           # prepare-prisma.mjs, backup-sqlite.ps1
+├── public/                            # Hero illustration + downloadable sensor guide
+├── scripts/
+│   └── prepare-prisma.mjs             # Cross-platform SQLite/PostgreSQL Prisma selector
 ├── src/
 │   ├── app/                           # Landing, login, invite, 14 /app views & /api routes
 │   ├── components/                    # Design system, charts, auth forms, shell, i18n
